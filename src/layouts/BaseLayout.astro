@@ -49,7 +49,7 @@ const searchIndex = essays.map(e => ({
 			window.localStorage.setItem('theme', theme);
 		</script>
 	</head>
-	<body class="bg-paper text-ink dark:bg-midnight dark:text-ivory min-h-screen flex flex-col items-center relative overflow-x-hidden transition-colors duration-1000 md:pt-[40px]">
+	<body class="bg-paper text-ink dark:bg-midnight dark:text-ivory min-h-screen flex flex-col items-center relative overflow-x-hidden transition-colors duration-1000 md:pt-[49px]">
 		<!-- Subtle Grain Overlay -->
 		<div class="fixed inset-0 pointer-events-none opacity-[0.03] dark:opacity-[0.05] z-[100] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div>
 
@@ -91,7 +91,7 @@ const searchIndex = essays.map(e => ({
 
 		<!-- Mobile: bottom nav (<768px) -->
 		<nav class="md:hidden fixed bottom-0 left-0 w-full z-[70] bg-paper dark:bg-midnight border-t border-[#eeebe6] dark:border-[#1e2128]">
-			<div class="flex justify-between items-center px-[14px] pt-[12px] pb-[calc(14px+env(safe-area-inset-bottom))]">
+			<div class="flex justify-between items-center px-[14px] pt-[16px] pb-[calc(16px+env(safe-area-inset-bottom))]">
 				<a href="/essays" class="nav-link">Essays</a>
 				<a href="/themes" class="nav-link">Themes</a>
 				<a href="/" class="nav-link">Random</a>
@@ -107,7 +107,7 @@ const searchIndex = essays.map(e => ({
 
 		<!-- Desktop: top bar (≥768px) -->
 		<nav class="hidden md:block fixed top-0 left-0 w-full z-[70] bg-paper dark:bg-midnight border-b border-[#eeebe6] dark:border-[#1e2128]">
-			<div class="mx-auto max-w-2xl px-8 py-[11px] flex justify-between items-center">
+			<div class="mx-auto max-w-2xl px-8 py-[18px] flex justify-between items-center">
 				<a href="/essays" class="nav-link">Essays</a>
 				<a href="/themes" class="nav-link">Themes</a>
 				<a href="/" class="nav-link">Random</a>
