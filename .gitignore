@@ -38,3 +38,4 @@ docs/
 # Scripts & tests
 scripts/
 test-*.mjs
+.netlify/

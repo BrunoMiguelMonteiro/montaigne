@@ -19,7 +19,7 @@ if (essays.length > 0) {
 
 <BaseLayout title={randomEssay ? `Montaigne - ${randomEssay.data.title}` : "Montaigne"}>
 	<!-- Loading Screen -->
-	<div id="loading-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center text-center bg-paper dark:bg-midnight transition-opacity duration-1000 ease-out-expo">
+	<div id="loading-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center text-center bg-paper dark:bg-midnight transition-opacity duration-1000 [transition-timing-function:var(--ease-out-expo)]">
 		<div class="relative w-24 h-[1px] bg-ink/10 dark:bg-ivory/10 overflow-hidden mb-12">
 			<div class="absolute inset-0 bg-ink dark:bg-ivory w-1/2 animate-shimmer"></div>
 		</div>

@@ -198,7 +198,7 @@ const searchIndex = essays.map(e => ({
 					num.textContent = (i + 1).toString().padStart(2, '0');
 
 					const titleSpan = document.createElement('span');
-					titleSpan.className = 'font-serif text-xl opacity-70 group-hover:opacity-100 transition-all duration-500 text-ink dark:text-ivory';
+					titleSpan.className = 'font-serif text-xl opacity-70 group-hover:opacity-100 transition-opacity duration-500 text-ink dark:text-ivory';
 					titleSpan.textContent = essay.title;
 
 					link.appendChild(num);
