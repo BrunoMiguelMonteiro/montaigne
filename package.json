@@ -12,6 +12,9 @@
   "dependencies": {
     "@astrojs/node": "^10.0.3",
     "@astrojs/tailwind": "^6.0.2",
+    "@fontsource-variable/crimson-pro": "^5.2.8",
+    "@fontsource-variable/montserrat": "^5.2.8",
+    "@fontsource/spectral": "^5.2.8",
     "astro": "^6.0.8",
     "tailwindcss": "^3.4.1"
   }
