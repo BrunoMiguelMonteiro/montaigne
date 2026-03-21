@@ -18,9 +18,9 @@ export default {
         'ivory-faint': '#7a7876',
       },
       fontFamily: {
-        serif: ['Crimson Pro', 'serif'],
+        serif: ['Crimson Pro Variable', 'serif'],
         display: ['Spectral', 'serif'],
-        sans: ['Montserrat', 'sans-serif'],
+        sans: ['Montserrat Variable', 'sans-serif'],
       },
     },
   },
