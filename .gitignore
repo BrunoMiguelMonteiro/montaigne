@@ -24,5 +24,17 @@ npm-debug.log*
 .vscode/
 .idea/
 
-# Superpowers dev tooling
+# LLM tooling & plugins
 .superpowers/
+.agents/
+.claude/
+conductor/
+skills-lock.json
+CLAUDE.md
+
+# Documentation (plans, specs)
+docs/
+
+# Scripts & tests
+scripts/
+test-*.mjs
