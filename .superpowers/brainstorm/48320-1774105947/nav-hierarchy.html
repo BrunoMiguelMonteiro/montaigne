@@ -1,0 +1,101 @@
+<h2>Que hierarquia em mobile?</h2>
+<p class="subtitle">O <em>Random</em> é o coração do Montaigne. Como posicioná-lo em relação aos outros 4 links?</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#fcfaf7; padding:20px 16px 14px; min-height:180px; display:flex; flex-direction:column; justify-content:space-between; font-family:'Georgia',serif; position:relative;">
+      <!-- Theme toggle -->
+      <div style="position:absolute; top:12px; right:12px; width:26px; height:26px; border:1px solid #ddd; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; color:#aaa;">◐</div>
+      <!-- Content area -->
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:8px; padding: 0 8px;">
+        <div style="font-family:'Georgia',serif; font-size:17px; color:#1a1a1a; line-height:1.4;">Of Experience</div>
+        <div style="font-size:10px; color:#aaa; letter-spacing:0.15em; text-transform:uppercase;">Book III · Chapter XIII</div>
+      </div>
+      <!-- Nav: equal weight, tighter -->
+      <div style="border-top:1px solid #eee; padding-top:12px; display:flex; justify-content:space-between; align-items:center; padding-left:4px; padding-right:4px;">
+        <span style="font-size:8px; color:#9a9a9a; letter-spacing:0.22em; text-transform:uppercase;">Essays</span>
+        <span style="font-size:8px; color:#9a9a9a; letter-spacing:0.22em; text-transform:uppercase;">Themes</span>
+        <span style="font-size:8px; color:#9a9a9a; letter-spacing:0.22em; text-transform:uppercase;">Random</span>
+        <span style="font-size:8px; color:#9a9a9a; letter-spacing:0.22em; text-transform:uppercase;">About</span>
+        <span style="width:22px; height:22px; border:1px solid #e0ddd8; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; color:#aaa; flex-shrink:0;">⌕</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Peso igual, Search como ícone</h3>
+      <p>4 links de texto + Search como botão circular. Limpo, simétrico. Search já tem Cmd+K — o ícone é apenas um atalho visual. Random fica no mesmo plano.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#fcfaf7; padding:20px 16px 14px; min-height:180px; display:flex; flex-direction:column; justify-content:space-between; font-family:'Georgia',serif; position:relative;">
+      <div style="position:absolute; top:12px; right:12px; width:26px; height:26px; border:1px solid #ddd; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; color:#aaa;">◐</div>
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:8px; padding:0 8px;">
+        <div style="font-family:'Georgia',serif; font-size:17px; color:#1a1a1a; line-height:1.4;">Of Experience</div>
+        <div style="font-size:10px; color:#aaa; letter-spacing:0.15em; text-transform:uppercase;">Book III · Chapter XIII</div>
+      </div>
+      <!-- Nav: Random em destaque central -->
+      <div style="border-top:1px solid #eee; padding-top:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:0 8px;">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:2px;">
+            <span style="font-size:8px; color:#b0ada8; letter-spacing:0.2em; text-transform:uppercase;">Essays</span>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:2px;">
+            <span style="font-size:8px; color:#b0ada8; letter-spacing:0.2em; text-transform:uppercase;">Themes</span>
+          </div>
+          <!-- Random em destaque -->
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; margin: -4px 4px 0;">
+            <div style="width:36px; height:36px; border:1px solid #c8a96e; border-radius:50%; display:flex; align-items:center; justify-content:center; background:rgba(200,169,110,0.08);">
+              <span style="font-size:14px; color:#c8a96e;">⟳</span>
+            </div>
+            <span style="font-size:7px; color:#c8a96e; letter-spacing:0.2em; text-transform:uppercase;">Random</span>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:2px;">
+            <span style="font-size:8px; color:#b0ada8; letter-spacing:0.2em; text-transform:uppercase;">About</span>
+          </div>
+          <div style="width:26px; height:26px; border:1px solid #e0ddd8; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; color:#bbb;">⌕</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Random em destaque central</h3>
+      <p>Random ganha um botão circular dourado no centro da nav. Comunica que a descoberta aleatória é o gesto principal. Os outros 3 links ficam em segundo plano.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0f1115; padding:20px 16px 14px; min-height:180px; display:flex; flex-direction:column; justify-content:space-between; font-family:'Georgia',serif; position:relative;">
+      <div style="position:absolute; top:12px; right:12px; width:26px; height:26px; border:1px solid #2a2a2a; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; color:#555;">◐</div>
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:8px; padding:0 8px;">
+        <div style="font-family:'Georgia',serif; font-size:17px; color:#FBF9F7; line-height:1.4;">Of Experience</div>
+        <div style="font-size:10px; color:#555; letter-spacing:0.15em; text-transform:uppercase;">Book III · Chapter XIII</div>
+      </div>
+      <!-- Nav: dois níveis -->
+      <div style="border-top:1px solid #1e2128; padding-top:10px;">
+        <!-- Linha principal: só Random + Search -->
+        <div style="display:flex; justify-content:center; gap:20px; margin-bottom:10px;">
+          <div style="display:flex; align-items:center; gap:6px; border:1px solid #2a2e36; border-radius:20px; padding:6px 16px;">
+            <span style="font-size:12px; color:#c8a96e;">⟳</span>
+            <span style="font-size:8px; color:#c8a96e; letter-spacing:0.2em; text-transform:uppercase;">Random</span>
+          </div>
+          <div style="width:34px; height:34px; border:1px solid #2a2e36; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; color:#666;">⌕</div>
+        </div>
+        <!-- Linha secundária: links menores -->
+        <div style="display:flex; justify-content:center; gap:16px;">
+          <span style="font-size:7px; color:#444; letter-spacing:0.2em; text-transform:uppercase;">Essays</span>
+          <span style="color:#2a2a2a;">·</span>
+          <span style="font-size:7px; color:#444; letter-spacing:0.2em; text-transform:uppercase;">Themes</span>
+          <span style="color:#2a2a2a;">·</span>
+          <span style="font-size:7px; color:#444; letter-spacing:0.2em; text-transform:uppercase;">About</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Dois níveis: ação + índice</h3>
+      <p>Random e Search em destaque (linha principal). Essays, Themes, About discretos por baixo. Hierarquia explícita: faz algo vs vai a algum lado.</p>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle" style="margin-top:20px; text-align:center;">Clica numa opção ou responde no terminal.</p>

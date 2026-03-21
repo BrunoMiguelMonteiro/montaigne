@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const essays = await getCollection('essays');
+
+// Agrupar e contar os temas a partir dos dados reais
+const themeCounts = essays.reduce((acc, essay) => {
+	const theme = essay.data.theme;
+	if (theme) {
+		acc[theme] = (acc[theme] || 0) + 1;
+	}
+	return acc;
+}, {});
+
+// Converter o objeto num array para iterar no HTML e ordenar alfabeticamente
+const themes = Object.entries(themeCounts)
+	.map(([name, count]) => ({ name, count }))
+	.sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<BaseLayout title="Montaigne - Index of Themes">
+	<article class="flex flex-col animate-in fade-in duration-1000">
+		<header class="mb-32">
+			<span class="meta text-[9px] uppercase tracking-[0.4em] font-medium font-sans opacity-30 mb-6 block">Index</span>
+			<h1 class="!mb-0">Themes</h1>
+		</header>
+		
+		<div class="flex flex-col space-y-8 w-full max-w-2xl">
+			{themes.map((theme, index) => {
+				const slug = theme.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+				return (
+					<a 
+						href={`/themes/${slug}`} 
+						class="theme-link group flex items-baseline border-b border-ink/5 dark:border-ivory/5 pb-4"
+						style={`animation-delay: ${index * 60}ms`}
+					>
+						<span class="font-sans text-[10px] tracking-widest opacity-20 mr-8 group-hover:opacity-100 transition-opacity">
+							{(index + 1).toString().padStart(2, '0')}
+						</span>
+						<span class="font-serif text-xl md:text-2xl opacity-70 group-hover:opacity-100 transition-all duration-500 ease-out-expo text-ink dark:text-ivory">
+							{theme.name}
+						</span>
+						<span class="ml-auto opacity-0 group-hover:opacity-40 transition-opacity duration-700 font-serif italic text-sm text-ink dark:text-ivory">
+							{theme.count} {theme.count === 1 ? 'essay' : 'essays'}
+						</span>
+					</a>
+				);
+			})}
+		</div>
+
+		<footer class="mt-40 opacity-5">
+			<p class="text-[9px] font-sans tracking-[0.5em] uppercase text-ink dark:text-ivory">End of Index</p>
+		</footer>
+	</article>
+</BaseLayout>
+
+<style>
+	.theme-link {
+		opacity: 0;
+		transform: translateY(10px);
+		animation: theme-reveal 1000ms var(--ease-out-expo) forwards;
+	}
+
+	@keyframes theme-reveal {
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+</style>

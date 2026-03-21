@@ -1,0 +1,63 @@
+---
+export const prerender = false;
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const { theme } = Astro.params;
+if (!theme) return Astro.redirect('/themes');
+
+const allEssays = await getCollection('essays');
+
+// Filter essays matching the requested theme slug
+const themeEssays = allEssays.filter(essay => {
+	if (!essay.data.theme) return false;
+	const essayThemeSlug = essay.data.theme.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+	return essayThemeSlug === theme;
+});
+
+// Sort them by date
+themeEssays.sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+
+// Get the actual display name of the theme from the first matched essay
+const displayThemeName = themeEssays.length > 0 ? themeEssays[0].data.theme : theme;
+---
+
+<BaseLayout title={`Montaigne - ${displayThemeName}`}>
+	<div class="animate-in fade-in duration-1000">
+		<header class="mb-32">
+			<a href="/themes" class="meta text-[9px] uppercase tracking-[0.4em] font-medium font-sans opacity-30 mb-6 block hover:opacity-100 transition-opacity">← Back to Index</a>
+			<h1 class="capitalize">{displayThemeName}</h1>
+		</header>
+		
+		{themeEssays.length === 0 ? (
+			<p class="font-serif italic opacity-50">No essays found for this theme.</p>
+		) : (
+			<div class="space-y-20">
+				{themeEssays.map((essay, index) => (
+					<article class="group relative">
+						<a href={`/essays/${essay.slug}`} class="block no-underline">
+							{essay.data.chapter && <span class={`meta text-[9px] uppercase tracking-[0.4em] font-medium font-sans opacity-30 mb-3 block delay-${index * 100}`}>{essay.data.chapter}</span>}
+							<h2 class={`text-3xl md:text-4xl font-display mb-4 text-ink dark:text-ivory group-hover:opacity-60 transition-opacity duration-500 ease-out-expo delay-${index * 100 + 50}`}>{essay.data.title}</h2>
+							{essay.data.description && <p class={`font-serif text-lg md:text-xl text-ink-muted dark:text-ivory-muted max-w-2xl leading-relaxed delay-${index * 100 + 100}`}>{essay.data.description}</p>}
+						</a>
+					</article>
+				))}
+			</div>
+		)}
+	</div>
+</BaseLayout>
+
+<style>
+	/* Staggered reveal for the list items */
+	.group span, .group h2, .group p {
+		opacity: 0;
+		transform: translateY(10px);
+		animation: reveal 1000ms var(--ease-out-expo) forwards;
+	}
+
+	.delay-0 { animation-delay: 100ms !important; }
+	.delay-50 { animation-delay: 150ms !important; }
+	.delay-100 { animation-delay: 200ms !important; }
+	.delay-150 { animation-delay: 250ms !important; }
+	.delay-200 { animation-delay: 300ms !important; }
+</style>

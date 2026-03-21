@@ -1,0 +1,89 @@
+---
+export const prerender = false;
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Force browser to NEVER cache this route so refresh ALWAYS runs the SSR logic
+Astro.response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+
+const essays = await getCollection('essays');
+let randomEssay = null;
+let Content = null;
+
+if (essays.length > 0) {
+  randomEssay = essays[Math.floor(Math.random() * essays.length)];
+  const rendered = await randomEssay.render();
+  Content = rendered.Content;
+}
+---
+
+<BaseLayout title={randomEssay ? `Montaigne - ${randomEssay.data.title}` : "Montaigne"}>
+	<!-- Loading Screen -->
+	<div id="loading-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center text-center bg-paper dark:bg-midnight transition-opacity duration-1000 ease-out-expo">
+		<div class="relative w-24 h-[1px] bg-ink/10 dark:bg-ivory/10 overflow-hidden mb-12">
+			<div class="absolute inset-0 bg-ink dark:bg-ivory w-1/2 animate-shimmer"></div>
+		</div>
+		
+		<p class="font-serif italic text-2xl opacity-40 animate-pulse-slow">
+			Seeking a thought...
+		</p>
+	</div>
+
+	<!-- Essay Content, with animations paused initially -->
+	<div id="essay-wrapper" class="pause-animations">
+		{randomEssay && Content && (
+			<article class="essay-content">
+				<header class="mb-32">
+					{randomEssay.data.chapter && <span class="meta text-[9px] uppercase tracking-[0.4em] font-medium font-sans opacity-30 mb-6 block">{randomEssay.data.chapter}</span>}
+					<h1>{randomEssay.data.title}</h1>
+				</header>
+				
+				<section class="prose">
+					<Content />
+				</section>
+			</article>
+		)}
+		{!randomEssay && (
+			<div class="text-center opacity-50 mt-32">No thoughts found.</div>
+		)}
+	</div>
+
+	<script is:inline>
+		// Reveal the essay after a brief meditative pause
+		setTimeout(() => {
+			const loadingScreen = document.getElementById('loading-screen');
+			const essayWrapper = document.getElementById('essay-wrapper');
+			
+			if (loadingScreen && essayWrapper) {
+				// Fade out the loader
+				loadingScreen.style.opacity = '0';
+				loadingScreen.style.pointerEvents = 'none';
+				
+				// Allow animations to start in the content
+				essayWrapper.classList.remove('pause-animations');
+			}
+		}, 1600); // Meditative pause
+	</script>
+</BaseLayout>
+
+<style>
+	@keyframes shimmer {
+		0% { transform: translateX(-100%); }
+		100% { transform: translateX(200%); }
+	}
+	.animate-shimmer {
+		animation: shimmer 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+	}
+	.animate-pulse-slow {
+		animation: pulse 3s ease-in-out infinite;
+	}
+	@keyframes pulse {
+		0%, 100% { opacity: 0.2; }
+		50% { opacity: 0.5; }
+	}
+
+	/* Previne que as animações do CSS global corram escondidas enquanto o loading screen está ativo */
+	.pause-animations * {
+		animation-play-state: paused !important;
+	}
+</style>
