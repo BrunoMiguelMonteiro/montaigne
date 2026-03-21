@@ -1,4 +1,4 @@
-# Montaigne
+# Montaigne's Tower
 
 A reading experience for Michel de Montaigne's *Essays* — built around serendipitous discovery, editorial typography, and a minimalist aesthetic that puts the text first.
 
