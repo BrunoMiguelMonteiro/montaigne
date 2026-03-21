@@ -54,7 +54,7 @@ const searchIndex = essays.map(e => ({
 		<div class="fixed inset-0 pointer-events-none opacity-[0.03] dark:opacity-[0.05] z-[100] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div>
 
 		<!-- Theme Toggle Button -->
-		<button id="theme-toggle" class="theme-toggle-btn fixed top-8 right-8 z-[110] cursor-pointer p-4 group flex items-center justify-center pointer-events-auto">
+		<button id="theme-toggle" class="theme-toggle-btn md:hidden fixed top-8 right-8 z-[110] cursor-pointer p-4 group flex items-center justify-center pointer-events-auto">
 			<span class="sr-only">Toggle Theme</span>
 			<div class="w-4 h-4 rounded-full border border-ink-muted dark:border-ivory-muted group-hover:border-ink dark:group-hover:border-ivory transition-colors duration-500 overflow-hidden relative flex">
 				<div class="absolute inset-0 bg-ink dark:bg-ivory w-1/2 hidden dark:block"></div>
@@ -86,14 +86,22 @@ const searchIndex = essays.map(e => ({
 		</main>
 
 		<!-- Bottom Fade Gradient -->
-		<div class="fixed bottom-0 left-0 w-full h-48 bg-gradient-to-t from-paper via-paper/80 dark:from-midnight dark:via-midnight/80 to-transparent pointer-events-none z-[60]"></div>
+		<div class="md:hidden fixed bottom-0 left-0 w-full h-48 bg-gradient-to-t from-paper via-paper/80 dark:from-midnight dark:via-midnight/80 to-transparent pointer-events-none z-[60]"></div>
 
-		<nav class="fixed bottom-0 left-0 w-full p-12 flex justify-center space-x-12 md:space-x-16 z-[70]">
-			<a href="/essays" class="nav-link">Essays</a>
-			<button id="search-trigger" class="search-trigger-btn nav-link cursor-pointer">Search</button>
-			<a href="/themes" class="nav-link">Themes</a>
-			<a href="/" class="nav-link">Random</a>
-			<a href="/about" class="nav-link">About</a>
+		<!-- Mobile: bottom nav (<768px) -->
+		<nav class="md:hidden fixed bottom-0 left-0 w-full z-[70] bg-paper dark:bg-midnight border-t border-[#eeebe6] dark:border-[#1e2128]">
+			<div class="flex justify-between items-center px-[14px] pt-[12px] pb-[calc(14px+env(safe-area-inset-bottom))]">
+				<a href="/essays" class="nav-link">Essays</a>
+				<a href="/themes" class="nav-link">Themes</a>
+				<a href="/" class="nav-link">Random</a>
+				<a href="/about" class="nav-link">About</a>
+				<button class="search-trigger-btn nav-link cursor-pointer" aria-label="Search">
+					<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<circle cx="11" cy="11" r="8"/>
+						<line x1="21" y1="21" x2="16.65" y2="16.65"/>
+					</svg>
+				</button>
+			</div>
 		</nav>
 
 		<script is:inline>
