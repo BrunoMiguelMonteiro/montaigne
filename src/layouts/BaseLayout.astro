@@ -68,8 +68,8 @@ const searchIndex = essays.map(e => ({
 		</script>
 
 		<!-- Search Overlay (The Ghost Layer) -->
-		<div id="search-overlay" class="fixed inset-0 z-[80] bg-paper/95 dark:bg-midnight/95 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-700 ease-out-expo flex flex-col items-center justify-center">
-			<div class="w-full max-w-2xl px-8 transform translate-y-4 transition-transform duration-700 ease-out-expo" id="search-container">
+		<div id="search-overlay" class="fixed inset-0 z-[80] bg-paper/95 dark:bg-midnight/95 backdrop-blur-sm opacity-0 pointer-events-none transition-[opacity,transform] duration-500 [transition-timing-function:var(--ease-out-expo)] flex flex-col items-center justify-center">
+			<div class="w-full max-w-2xl px-8 transform translate-y-4 transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)]" id="search-container">
 				<input
 					type="text"
 					id="search-input"
@@ -90,7 +90,7 @@ const searchIndex = essays.map(e => ({
 		<div class="md:hidden fixed bottom-0 left-0 w-full h-48 bg-gradient-to-t from-paper via-paper/80 dark:from-midnight dark:via-midnight/80 to-transparent pointer-events-none z-[60]"></div>
 
 		<!-- Mobile: bottom nav (<768px) -->
-		<nav class="md:hidden fixed bottom-0 left-0 w-full z-[70] bg-paper dark:bg-midnight border-t border-[#eeebe6] dark:border-[#1e2128]">
+		<nav class="md:hidden fixed bottom-0 left-0 w-full z-[70] bg-paper dark:bg-midnight border-t border-[#eeebe6] dark:border-ivory/[12%]">
 			<div class="flex justify-between items-center px-[14px] pt-[16px] pb-[calc(16px+env(safe-area-inset-bottom))]">
 				<a href="/essays" class="nav-link">Essays</a>
 				<a href="/themes" class="nav-link">Themes</a>
@@ -106,7 +106,7 @@ const searchIndex = essays.map(e => ({
 		</nav>
 
 		<!-- Desktop: top bar (≥768px) -->
-		<nav class="hidden md:block fixed top-0 left-0 w-full z-[70] bg-paper dark:bg-midnight border-b border-[#eeebe6] dark:border-[#1e2128]">
+		<nav class="hidden md:block fixed top-0 left-0 w-full z-[70] bg-paper dark:bg-midnight border-b border-[#eeebe6] dark:border-ivory/[12%]">
 			<div class="mx-auto max-w-2xl px-8 py-[18px] flex justify-between items-center">
 				<a href="/essays" class="nav-link">Essays</a>
 				<a href="/themes" class="nav-link">Themes</a>
@@ -182,7 +182,7 @@ const searchIndex = essays.map(e => ({
 				results.forEach((essay, i) => {
 					const link = document.createElement('a');
 					link.href = '/essays/' + essay.slug;
-					link.className = 'search-result group flex items-baseline border-b border-ink/5 dark:border-ivory/5 pb-4 no-underline';
+					link.className = 'search-result group flex items-baseline border-b border-ink/5 dark:border-ivory/10 pb-4 no-underline';
 					link.dataset.index = i;
 
 					const num = document.createElement('span');
