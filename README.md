@@ -18,10 +18,10 @@ The texts are based on public domain translations (Hazlitt/Cotton), modernised f
 
 ## Stack
 
-- [Astro 4.5](https://astro.build) — SSR with `@astrojs/node` (standalone)
+- [Astro 6](https://astro.build) — SSR with `@astrojs/node` (standalone)
 - [Tailwind CSS](https://tailwindcss.com) — dark mode via `.dark` class on `<html>`
 - No framework components — vanilla JS for theme toggle and search overlay
-- Content via Astro Content Collections (`src/content/essays/*.md`)
+- Content via Astro Content Layer API (`src/content/essays/*.md`)
 
 ## Running locally
 
@@ -50,12 +50,13 @@ Adding a new essay is as simple as dropping a `.md` file into that folder.
 
 ```
 src/
+├── content.config.ts    # Content Layer config (glob loader + schema)
 ├── content/
 │   └── essays/          # 103 essays as Markdown files
 ├── layouts/
 │   └── BaseLayout.astro # Global layout: nav, search overlay, theme toggle
 └── pages/
-    ├── index.astro       # Random essay redirect (SSR, no-cache)
+    ├── index.astro       # Random essay (SSR, no-cache)
     ├── essays/
     │   ├── index.astro   # Full essay list
     │   └── [slug].astro  # Individual essay page
