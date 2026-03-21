@@ -1,6 +1,6 @@
 ---
 export const prerender = false;
-import { getEntry } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 import { existsSync } from 'fs';
 import { join } from 'path';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -11,7 +11,7 @@ if (!slug) return Astro.redirect('/404');
 const entry = await getEntry('essays', slug);
 if (!entry) return Astro.redirect('/404');
 
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 const hasAudio = existsSync(join(process.cwd(), 'public', 'audio', `${slug}.mp3`));
 ---
 

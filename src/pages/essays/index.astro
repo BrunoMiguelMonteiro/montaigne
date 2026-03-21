@@ -18,7 +18,7 @@ essays.sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
 		<div class="flex flex-col space-y-8 w-full max-w-2xl">
 			{essays.map((essay, index) => (
 				<a
-					href={`/essays/${essay.slug}`}
+					href={`/essays/${essay.id}`}
 					class="essay-link group flex items-baseline border-b border-ink/5 dark:border-ivory/5 pb-4"
 					style={`animation-delay: ${index * 60}ms`}
 				>

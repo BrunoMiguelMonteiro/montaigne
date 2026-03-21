@@ -35,7 +35,7 @@ const displayThemeName = themeEssays.length > 0 ? themeEssays[0].data.theme : th
 			<div class="space-y-20">
 				{themeEssays.map((essay, index) => (
 					<article class="group relative">
-						<a href={`/essays/${essay.slug}`} class="block no-underline">
+						<a href={`/essays/${essay.id}`} class="block no-underline">
 							{essay.data.chapter && <span class={`meta text-[9px] uppercase tracking-[0.4em] font-medium font-sans opacity-30 mb-3 block delay-${index * 100}`}>{essay.data.chapter}</span>}
 							<h2 class={`text-3xl md:text-4xl font-display mb-4 text-ink dark:text-ivory group-hover:opacity-60 transition-opacity duration-500 ease-out-expo delay-${index * 100 + 50}`}>{essay.data.title}</h2>
 							{essay.data.description && <p class={`font-serif text-lg md:text-xl text-ink-muted dark:text-ivory-muted max-w-2xl leading-relaxed delay-${index * 100 + 100}`}>{essay.data.description}</p>}

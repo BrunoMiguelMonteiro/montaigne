@@ -1,6 +1,6 @@
 ---
 export const prerender = false;
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 // Force browser to NEVER cache this route so refresh ALWAYS runs the SSR logic
@@ -12,7 +12,7 @@ let Content = null;
 
 if (essays.length > 0) {
   randomEssay = essays[Math.floor(Math.random() * essays.length)];
-  const rendered = await randomEssay.render();
+  const rendered = await render(randomEssay);
   Content = rendered.Content;
 }
 ---
