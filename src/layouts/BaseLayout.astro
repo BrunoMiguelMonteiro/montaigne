@@ -104,6 +104,31 @@ const searchIndex = essays.map(e => ({
 			</div>
 		</nav>
 
+		<!-- Desktop: top bar (≥768px) -->
+		<nav class="hidden md:block fixed top-0 left-0 w-full z-[70] bg-paper dark:bg-midnight border-b border-[#eeebe6] dark:border-[#1e2128]">
+			<div class="mx-auto max-w-2xl px-8 py-[11px] flex justify-between items-center">
+				<a href="/essays" class="nav-link">Essays</a>
+				<a href="/themes" class="nav-link">Themes</a>
+				<a href="/" class="nav-link">Random</a>
+				<a href="/about" class="nav-link">About</a>
+				<div class="flex items-center gap-5">
+					<button class="search-trigger-btn nav-link cursor-pointer" aria-label="Search">
+						<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<circle cx="11" cy="11" r="8"/>
+							<line x1="21" y1="21" x2="16.65" y2="16.65"/>
+						</svg>
+					</button>
+					<!-- Toggle: replicar markup exato do botão mobile (div-based, não SVG) -->
+					<button class="theme-toggle-btn cursor-pointer group flex items-center justify-center" aria-label="Toggle theme">
+						<span class="sr-only">Toggle Theme</span>
+						<div class="w-4 h-4 rounded-full border border-ink-muted dark:border-ivory-muted group-hover:border-ink dark:group-hover:border-ivory transition-colors duration-500 overflow-hidden relative flex">
+							<div class="absolute inset-0 bg-ink dark:bg-ivory w-1/2 hidden dark:block"></div>
+						</div>
+					</button>
+				</div>
+			</div>
+		</nav>
+
 		<script is:inline>
 			// Theme Toggle Logic
 			const handleToggleClick = () => {
