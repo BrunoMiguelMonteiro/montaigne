@@ -284,7 +284,7 @@ const searchIndex = essays.map(e => ({
 
 	.nav-link {
 		font-family: 'Montserrat', sans-serif;
-		@apply text-ink-muted hover:text-ink dark:text-ivory-muted dark:hover:text-ivory text-[9px] uppercase tracking-[0.3em] font-medium transition-all duration-500 ease-out hover:tracking-[0.4em];
+		@apply text-ink-muted hover:text-ink dark:text-ivory-muted dark:hover:text-ivory text-[9px] uppercase tracking-[0.3em] font-medium transition-all duration-500 [transition-timing-function:var(--ease-out-expo)] hover:tracking-[0.4em];
 	}
 
 	.animate-reveal-delayed {
