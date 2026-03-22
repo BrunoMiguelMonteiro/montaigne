@@ -1,76 +1,107 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title="Montaigne's Tower - About">
-	<article class="flex flex-col items-center">
-		<header class="mb-32 text-center">
-			<span class="meta text-[9px] uppercase tracking-[0.4em] font-medium font-sans opacity-30 mb-6 block">The Project</span>
-			<h1>Montaigne's Tower</h1>
-		</header>
-		
-		<div class="prose w-full">
-			<p class="text-2xl leading-relaxed font-light mb-16 text-center">
-				A minimalist retreat into the mind of the first modern man.
-			</p>
-			
-			<div class="my-20 opacity-0 translate-y-4 animate-reveal-delayed">
-				<img 
-					src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Portrait_of_Michel_de_Montaigne%2C_circa_unknown.jpg/960px-Portrait_of_Michel_de_Montaigne%2C_circa_unknown.jpg" 
-					alt="Portrait of Michel de Montaigne" 
-					class="w-full max-w-md mx-auto grayscale opacity-80 mix-blend-multiply contrast-125"
-				/>
-				<span class="block text-center text-[10px] font-sans tracking-widest opacity-30 mt-6 uppercase">Portrait by unknown artist</span>
-			</div>
+  <article class="flex flex-col items-center">
+    <header class="mb-32 text-center">
+      <span
+        class="meta text-[9px] uppercase tracking-[0.4em] font-medium font-sans opacity-30 mb-6 block"
+        >The Project</span
+      >
+      <h1>Montaigne's Tower</h1>
+    </header>
 
-			<p>
-				In 1571, aged 38, Michel de Montaigne retired from public life to a tower in his château in the Dordogne. Surrounded by his library of 1,500 books, he began to write. He didn't write treatises or philosophical systems; he wrote <em>essais</em> — attempts at thinking on paper.
-			</p>
-			
-			<p>
-				He wrote about friendship, death, thumbs, smells, cruelty, and the habits of his cat. The result was a new literary form — and, in retrospect, something like the first portrait of an interior life.
-			</p>
+    <div class="prose w-full">
+      <p class="text-2xl leading-relaxed font-light mb-16 text-center">
+        A minimalist retreat into the mind of the first modern man.
+      </p>
 
-			<h2>Why this project?</h2>
+      <div class="my-20 opacity-0 translate-y-4 animate-reveal-delayed">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Portrait_of_Michel_de_Montaigne%2C_circa_unknown.jpg/960px-Portrait_of_Michel_de_Montaigne%2C_circa_unknown.jpg"
+          alt="Portrait of Michel de Montaigne"
+          class="w-full max-w-md mx-auto grayscale opacity-80 mix-blend-multiply contrast-125"
+        />
+        <span
+          class="block text-center text-[10px] font-sans tracking-widest opacity-30 mt-6 uppercase"
+          >Portrait by unknown artist</span
+        >
+      </div>
 
-			<p>
-				The modern internet is a machine built for certainty, outrage, and absolute answers. Montaigne offers the opposite: thinking slowly, admitting ignorance, sitting with contradiction. He distilled this into a motto carved on a beam in his tower: <em>Que sais-je?</em> What do I know?
-			</p>
+      <p>
+        In 1571, aged 38, Michel de Montaigne retired from public life to a
+        tower in his château in the Dordogne. Surrounded by his library of 1,500
+        books, he began to write. He didn't write treatises or philosophical
+        systems; he wrote <em>essais</em> — attempts at thinking on paper.
+      </p>
 
-			<p>
-				<strong>Montaigne's Tower</strong> is a digital recreation of his physical retreat. It strips away the noise of modern UI to present his thoughts in an environment of typographic silence. Each visit lands on a different essay — no order, no curation, no feed.
-			</p>
+      <p>
+        He wrote about friendship, death, thumbs, smells, cruelty, and the
+        habits of his cat. The result was a new literary form — and, in
+        retrospect, something like the first portrait of an interior life.
+      </p>
 
-			<h2>The maker</h2>
+      <h2>Why this project?</h2>
 
-			<p>
-				Montaigne's Tower was designed and built by <a href="https://workingbruno.com" class="underline underline-offset-4 decoration-ink/20 hover:decoration-ink transition-all duration-300">Bruno Monteiro</a>. It is a personal project — an act of devotion to an author who has been a quiet companion for many years.
-			</p>
+      <p>
+        The modern internet is a machine built for certainty, outrage, and
+        absolute answers. Montaigne offers the opposite: thinking slowly,
+        admitting ignorance, sitting with contradiction. He distilled this into
+        a motto carved on a beam in his tower: <em>Que sais-je?</em> What do I know?
+      </p>
 
-			<h2>Colophon</h2>
+      <p>
+        <strong>Montaigne's Tower</strong> is a digital recreation of his physical
+        retreat. It strips away the noise of modern UI to present his thoughts in
+        an environment of typographic silence. Each visit lands on a different essay
+        — no order, no curation, no feed.
+      </p>
 
-			<p>
-				Set in <em>Spectral</em> (display), <em>Crimson Pro</em> (body), and Montserrat (labels) — self-hosted. Built with <a href="https://astro.build" class="underline underline-offset-4 decoration-ink/20 hover:decoration-ink transition-all duration-300">Astro 6</a> and Tailwind CSS. Essays drawn from the public domain translations by Charles Cotton and William Hazlitt, lightly modernised. Hosted at <a href="https://workingbruno.com" class="underline underline-offset-4 decoration-ink/20 hover:decoration-ink transition-all duration-300">workingbruno.com</a>.
-			</p>
+      <h2>The maker</h2>
 
-			<div class="my-24 h-[1px] w-24 mx-auto bg-ink/10 dark:bg-ivory/10"></div>
+      <p>
+        Montaigne's Tower was designed and built by <a
+          href="https://workingbruno.com"
+          class="underline underline-offset-4 decoration-ink/20 hover:decoration-ink dark:decoration-ivory/20 dark:hover:decoration-ivory transition-colors duration-300"
+          >Bruno Monteiro</a
+        >. It is a personal project — an act of devotion to an author who has
+        been a quiet companion for many years.
+      </p>
 
-			<p class="text-center text-lg italic opacity-70">
-				"I have never seen a greater monster or miracle than myself."
-			</p>
-		</div>
-	</article>
+      <h2>Colophon</h2>
+
+      <p>
+        Typography set in <em>Spectral</em>, <em>Crimson Pro</em>, and Montserrat. Built with <a
+          href="https://astro.build"
+          class="underline underline-offset-4 decoration-ink/20 hover:decoration-ink dark:decoration-ivory/20 dark:hover:decoration-ivory transition-colors duration-300"
+          >Astro 6</a
+        > and Tailwind CSS. Essays drawn from the public domain translations by Charles
+        Cotton and William Hazlitt, lightly modernised. Hosted at <a
+          href="https://workingbruno.com"
+          class="underline underline-offset-4 decoration-ink/20 hover:decoration-ink dark:decoration-ivory/20 dark:hover:decoration-ivory transition-colors duration-300"
+          >workingbruno.com</a
+        >.
+      </p>
+
+      <div class="my-24 h-[1px] w-24 mx-auto bg-ink/10 dark:bg-ivory/10"></div>
+
+      <p class="text-center text-lg italic opacity-70">
+        "I have never seen a greater monster or miracle than myself."
+      </p>
+    </div>
+  </article>
 </BaseLayout>
 
 <style>
-	.animate-reveal-delayed {
-		animation: reveal 1400ms var(--ease-out-expo) 600ms forwards;
-	}
-	
-	@keyframes reveal {
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
+  .animate-reveal-delayed {
+    animation: reveal 1400ms var(--ease-out-expo) 600ms forwards;
+  }
+
+  @keyframes reveal {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 </style>
