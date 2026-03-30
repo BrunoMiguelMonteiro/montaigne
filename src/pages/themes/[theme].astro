@@ -8,6 +8,13 @@ const { theme } = Astro.params;
 if (!theme) return Astro.redirect('/themes');
 
 const allEssays = await getCollection('essays');
+const searchIndex = allEssays.map(e => ({
+  title: e.data.title,
+  slug: e.id,
+  description: e.data.description ?? '',
+  theme: e.data.theme ?? '',
+  chapter: e.data.chapter ?? '',
+}));
 
 // Filter essays matching the requested theme slug
 const themeEssays = allEssays.filter(essay => {
@@ -23,7 +30,7 @@ themeEssays.sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
 const displayThemeName = themeEssays.length > 0 ? themeEssays[0].data.theme : theme;
 ---
 
-<BaseLayout title={`Montaigne - ${displayThemeName}`}>
+<BaseLayout title={`Montaigne - ${displayThemeName}`} searchIndex={searchIndex}>
 	<div class="animate-in fade-in duration-1000">
 		<header class="mb-32">
 			<a href="/themes" class="meta text-[9px] uppercase tracking-[0.4em] font-medium font-sans opacity-30 mb-6 block hover:opacity-100 transition-opacity">← Back to Index</a>

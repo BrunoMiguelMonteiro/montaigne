@@ -4,12 +4,19 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const essays = await getCollection('essays');
+const searchIndex = essays.map(e => ({
+  title: e.data.title,
+  slug: e.id,
+  description: e.data.description ?? '',
+  theme: e.data.theme ?? '',
+  chapter: e.data.chapter ?? '',
+}));
 
 // Sort essays by date (oldest first)
 essays.sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
 ---
 
-<BaseLayout title="Montaigne - Essays">
+<BaseLayout title="Montaigne - Essays" searchIndex={searchIndex}>
 	<article class="flex flex-col animate-in fade-in duration-1000">
 		<header class="mb-32">
 			<span class="meta text-[9px] uppercase tracking-[0.4em] font-medium font-sans opacity-30 mb-6 block">Index</span>

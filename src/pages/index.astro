@@ -7,6 +7,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 Astro.response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
 
 const essays = await getCollection('essays');
+const searchIndex = essays.map(e => ({
+  title: e.data.title,
+  slug: e.id,
+  description: e.data.description ?? '',
+  theme: e.data.theme ?? '',
+  chapter: e.data.chapter ?? '',
+}));
 let randomEssay = null;
 let Content = null;
 
@@ -17,7 +24,7 @@ if (essays.length > 0) {
 }
 ---
 
-<BaseLayout title={randomEssay ? `Montaigne - ${randomEssay.data.title}` : "Montaigne"}>
+<BaseLayout title={randomEssay ? `Montaigne - ${randomEssay.data.title}` : "Montaigne"} searchIndex={searchIndex}>
 	<!-- Loading Screen -->
 	<div id="loading-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center text-center bg-paper dark:bg-midnight transition-opacity duration-1000 [transition-timing-function:var(--ease-out-expo)]">
 		<div class="relative w-24 h-[1px] bg-ink/10 dark:bg-ivory/10 overflow-hidden mb-12">

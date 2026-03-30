@@ -12,14 +12,16 @@ import '@fontsource/spectral/600-italic.css';
 import '@fontsource/spectral/700.css';
 import '@fontsource/spectral/700-italic.css';
 
+type SearchEntry = { title: string; slug: string; description: string; theme: string; chapter: string };
+
 interface Props {
 	title: string;
+	searchIndex?: SearchEntry[];
 }
 
-const { title } = Astro.props;
+const { title, searchIndex: passedSearchIndex } = Astro.props;
 
-const essays = await getCollection('essays');
-const searchIndex = essays.map(e => ({
+const searchIndex: SearchEntry[] = passedSearchIndex ?? (await getCollection('essays')).map(e => ({
 	title: e.data.title,
 	slug: e.id,
 	description: e.data.description ?? '',

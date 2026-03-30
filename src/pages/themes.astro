@@ -5,6 +5,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { themeSlug } from '../utils/theme-slug';
 
 const essays = await getCollection('essays');
+const searchIndex = essays.map(e => ({
+  title: e.data.title,
+  slug: e.id,
+  description: e.data.description ?? '',
+  theme: e.data.theme ?? '',
+  chapter: e.data.chapter ?? '',
+}));
 
 // Agrupar e contar os temas a partir dos dados reais
 const themeCounts = essays.reduce((acc, essay) => {
@@ -21,7 +28,7 @@ const themes = Object.entries(themeCounts)
 	.sort((a, b) => a.name.localeCompare(b.name));
 ---
 
-<BaseLayout title="Montaigne - Index of Themes">
+<BaseLayout title="Montaigne - Index of Themes" searchIndex={searchIndex}>
 	<article class="flex flex-col animate-in fade-in duration-1000">
 		<header class="mb-32">
 			<span class="meta text-[9px] uppercase tracking-[0.4em] font-medium font-sans opacity-30 mb-6 block">Index</span>
