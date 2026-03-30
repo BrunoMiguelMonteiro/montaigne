@@ -24,6 +24,9 @@ npm-debug.log*
 .vscode/
 .idea/
 
+# Worktrees
+.worktrees/
+
 # LLM tooling & plugins
 .superpowers/
 .agents/
