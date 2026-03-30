@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import '../styles/global.css';
 import '@fontsource-variable/crimson-pro/wght.css';
 import '@fontsource-variable/crimson-pro/wght-italic.css';
 import '@fontsource-variable/montserrat/wght.css';
@@ -297,6 +298,8 @@ const searchIndex: SearchEntry[] = passedSearchIndex ?? (await getCollection('es
 </html>
 
 <style is:global>
+	@reference "../styles/global.css";
+
 	:root {
 		--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 	}

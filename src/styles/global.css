@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Dark mode via .dark class on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  @theme inline is REQUIRED for hex colors to work with opacity modifiers
+  (e.g. border-ink/5, bg-paper/95). Without `inline`, Tailwind v4 uses
+  CSS variable references that don't support alpha channel modifiers.
+*/
+@theme inline {
+  /* Light theme */
+  --color-paper: #fcfaf7;
+  --color-ink: #1a1a1a;
+  --color-ink-muted: #4a4a4a;
+  --color-ink-faint: #767676;
+
+  /* Dark theme */
+  --color-midnight: #0f1115;
+  --color-ivory: #FBF9F7;
+  --color-ivory-muted: #b3b0ad;
+  --color-ivory-faint: #7a7876;
+
+  /* Typography */
+  --font-serif: 'Crimson Pro Variable', serif;
+  --font-display: 'Spectral', serif;
+  --font-sans: 'Montserrat Variable', sans-serif;
+}
