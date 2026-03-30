@@ -2,6 +2,7 @@
 export const prerender = false;
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { themeSlug } from '../../utils/theme-slug';
 
 const { theme } = Astro.params;
 if (!theme) return Astro.redirect('/themes');
@@ -11,7 +12,7 @@ const allEssays = await getCollection('essays');
 // Filter essays matching the requested theme slug
 const themeEssays = allEssays.filter(essay => {
 	if (!essay.data.theme) return false;
-	const essayThemeSlug = essay.data.theme.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+	const essayThemeSlug = themeSlug(essay.data.theme);
 	return essayThemeSlug === theme;
 });
 

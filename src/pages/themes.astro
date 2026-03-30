@@ -2,6 +2,7 @@
 export const prerender = true;
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { themeSlug } from '../utils/theme-slug';
 
 const essays = await getCollection('essays');
 
@@ -29,7 +30,7 @@ const themes = Object.entries(themeCounts)
 		
 		<div class="flex flex-col w-full max-w-2xl">
 			{themes.map((theme, index) => {
-				const slug = theme.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+				const slug = themeSlug(theme.name);
 				return (
 					<a
 						href={`/themes/${slug}`}
