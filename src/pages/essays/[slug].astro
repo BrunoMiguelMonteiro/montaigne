@@ -1,7 +1,7 @@
 ---
 export const prerender = false;
 import { getEntry, render } from 'astro:content';
-import { existsSync } from 'fs';
+import { access } from 'fs/promises';
 import { join } from 'path';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -12,7 +12,9 @@ const entry = await getEntry('essays', slug);
 if (!entry) return Astro.redirect('/404');
 
 const { Content } = await render(entry);
-const hasAudio = existsSync(join(process.cwd(), 'public', 'audio', `${slug}.mp3`));
+const hasAudio = await access(join(process.cwd(), 'public', 'audio', `${slug}.mp3`))
+  .then(() => true)
+  .catch(() => false);
 ---
 
 <BaseLayout title={`Montaigne - ${entry.data.title}`}>
