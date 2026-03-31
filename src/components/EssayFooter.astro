@@ -128,14 +128,17 @@ const audioSrc = `/audio/${slug}.mp3`;
 
     playBtn.addEventListener('click', () => {
       if (audio.paused) {
-        audio.play().catch(() => {
-          container.classList.remove('is-playing');
-          playBtn.setAttribute('aria-pressed', 'false');
-          playBtn.setAttribute('aria-label', 'Play audio');
-        });
-        container.classList.add('is-playing');
-        playBtn.setAttribute('aria-pressed', 'true');
-        playBtn.setAttribute('aria-label', 'Pause audio');
+        audio.play()
+          .then(() => {
+            container.classList.add('is-playing');
+            playBtn.setAttribute('aria-pressed', 'true');
+            playBtn.setAttribute('aria-label', 'Pause audio');
+          })
+          .catch(() => {
+            container.classList.remove('is-playing');
+            playBtn.setAttribute('aria-pressed', 'false');
+            playBtn.setAttribute('aria-label', 'Play audio');
+          });
       } else {
         audio.pause();
         container.classList.remove('is-playing');
