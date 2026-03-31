@@ -1,7 +1,10 @@
 ---
 export const prerender = false;
 import { getCollection, render } from 'astro:content';
+import { access } from 'fs/promises';
+import { join } from 'path';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EssayFooter from '../components/EssayFooter.astro';
 
 // Force browser to NEVER cache this route so refresh ALWAYS runs the SSR logic
 Astro.response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
@@ -16,11 +19,15 @@ const searchIndex = essays.map(e => ({
 }));
 let randomEssay = null;
 let Content = null;
+let hasAudio = false;
 
 if (essays.length > 0) {
   randomEssay = essays[Math.floor(Math.random() * essays.length)];
   const rendered = await render(randomEssay);
   Content = rendered.Content;
+  hasAudio = await access(join(process.cwd(), 'public', 'audio', `${randomEssay.id}.mp3`))
+    .then(() => true)
+    .catch(() => false);
 }
 ---
 
@@ -48,6 +55,12 @@ if (essays.length > 0) {
 				<section class="prose">
 					<Content />
 				</section>
+
+				<EssayFooter
+					slug={randomEssay.id}
+					hasAudio={hasAudio}
+					gutenbergUrl={randomEssay.data.source}
+				/>
 			</article>
 		)}
 		{!randomEssay && (

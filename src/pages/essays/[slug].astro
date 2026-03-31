@@ -4,6 +4,7 @@ import { getEntry, render } from 'astro:content';
 import { access } from 'fs/promises';
 import { join } from 'path';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import EssayFooter from '../../components/EssayFooter.astro';
 
 const { slug } = Astro.params;
 if (!slug) return Astro.redirect('/404');
@@ -28,14 +29,10 @@ const hasAudio = await access(join(process.cwd(), 'public', 'audio', `${slug}.mp
 			<Content />
 		</section>
 
-		{hasAudio && (
-			<footer class="mt-24">
-				<audio
-					controls
-					src={`/audio/${slug}.mp3`}
-					class="w-full opacity-40 hover:opacity-100 transition-opacity duration-500"
-				/>
-			</footer>
-		)}
+		<EssayFooter
+			slug={entry.id}
+			hasAudio={hasAudio}
+			gutenbergUrl={entry.data.source}
+		/>
 	</article>
 </BaseLayout>

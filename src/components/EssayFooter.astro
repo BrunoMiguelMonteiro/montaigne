@@ -1,0 +1,217 @@
+---
+interface Props {
+  slug: string;
+  hasAudio: boolean;
+  gutenbergUrl?: string;
+}
+
+const { slug, hasAudio, gutenbergUrl } = Astro.props;
+
+const GUTENBERG_DEFAULT = 'https://www.gutenberg.org/files/3600/3600-h/3600-h.htm';
+const essayUrl = gutenbergUrl ?? GUTENBERG_DEFAULT;
+const permalink = `/essays/${slug}`;
+const audioSrc = `/audio/${slug}.mp3`;
+---
+
+<footer class="mt-24">
+  <div class="flex items-center gap-6">
+    <button
+      class="nav-link inline-flex items-center gap-[6px] cursor-pointer"
+      data-copy-btn
+      data-permalink={permalink}
+    >
+      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+      </svg>
+      <span data-copy-label>Copy link</span>
+    </button>
+
+    <a
+      href={essayUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="nav-link inline-flex items-center gap-[6px]"
+    >
+      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        <polyline points="15 3 21 3 21 9"/>
+        <line x1="10" y1="14" x2="21" y2="3"/>
+      </svg>
+      Read full essay
+    </a>
+
+    {hasAudio && (
+      <button
+        class="nav-link inline-flex items-center gap-[6px] cursor-pointer"
+        data-listen-btn
+      >
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+        Listen
+      </button>
+    )}
+  </div>
+
+  {hasAudio && (
+    <div class="essay-audio" data-audio-container>
+      <button class="audio-play" aria-label="Play audio" aria-pressed="false" data-play-btn>
+        <!-- Both icons in DOM; CSS toggles visibility via .is-playing on the container -->
+        <svg class="icon-play" width="7" height="7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        <svg class="icon-pause" width="7" height="7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16"/>
+          <rect x="14" y="4" width="4" height="16"/>
+        </svg>
+      </button>
+      <div class="audio-track" data-track>
+        <div class="audio-progress" data-progress></div>
+      </div>
+      <span class="audio-duration" data-duration>--:--</span>
+      <audio preload="metadata" src={audioSrc} data-audio></audio>
+    </div>
+  )}
+</footer>
+
+<script>
+  function formatTime(seconds: number): string {
+    const m = Math.floor(seconds / 60);
+    const s = Math.floor(seconds % 60);
+    return `${m}:${s.toString().padStart(2, '0')}`;
+  }
+
+  // Copy link
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const permalink = btn.dataset.permalink!;
+      navigator.clipboard.writeText(window.location.origin + permalink)
+        .then(() => {
+          const label = btn.querySelector<HTMLElement>('[data-copy-label]')!;
+          label.textContent = 'Copied!';
+          setTimeout(() => { label.textContent = 'Copy link'; }, 2000);
+        })
+        .catch(() => {
+          const label = btn.querySelector<HTMLElement>('[data-copy-label]')!;
+          label.textContent = 'Failed';
+          setTimeout(() => { label.textContent = 'Copy link'; }, 2000);
+        });
+    });
+  });
+
+  // Audio players
+  document.querySelectorAll<HTMLElement>('[data-audio-container]').forEach(container => {
+    const audio = container.querySelector<HTMLAudioElement>('[data-audio]')!;
+    const playBtn = container.querySelector<HTMLButtonElement>('[data-play-btn]')!;
+    const progress = container.querySelector<HTMLElement>('[data-progress]')!;
+    const durationEl = container.querySelector<HTMLElement>('[data-duration]')!;
+    const track = container.querySelector<HTMLElement>('[data-track]')!;
+
+    audio.addEventListener('loadedmetadata', () => {
+      durationEl.textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) {
+        progress.style.width = (audio.currentTime / audio.duration * 100) + '%';
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      container.classList.remove('is-playing');
+      progress.style.width = '0%';
+      playBtn.setAttribute('aria-pressed', 'false');
+      playBtn.setAttribute('aria-label', 'Play audio');
+    });
+
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play()
+          .then(() => {
+            container.classList.add('is-playing');
+            playBtn.setAttribute('aria-pressed', 'true');
+            playBtn.setAttribute('aria-label', 'Pause audio');
+          })
+          .catch(() => {
+            container.classList.remove('is-playing');
+            playBtn.setAttribute('aria-pressed', 'false');
+            playBtn.setAttribute('aria-label', 'Play audio');
+          });
+      } else {
+        audio.pause();
+        container.classList.remove('is-playing');
+        playBtn.setAttribute('aria-pressed', 'false');
+        playBtn.setAttribute('aria-label', 'Play audio');
+      }
+    });
+
+    track.addEventListener('click', (e: MouseEvent) => {
+      if (!audio.duration) return;
+      const rect = track.getBoundingClientRect();
+      audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+    });
+  });
+
+  // "Listen" button scrolls to player and triggers play
+  document.querySelectorAll<HTMLButtonElement>('[data-listen-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const player = document.querySelector<HTMLElement>('[data-audio-container]');
+      if (!player) return;
+      player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      player.querySelector<HTMLButtonElement>('[data-play-btn]')?.click();
+    });
+  });
+</script>
+
+<style>
+  @reference "../styles/global.css";
+
+  .essay-audio {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  /* Show play icon by default, pause icon when playing */
+  .icon-pause { display: none; }
+  .essay-audio.is-playing .icon-play { display: none; }
+  .essay-audio.is-playing .icon-pause { display: block; }
+
+  .audio-play {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    @apply border border-ink/20 dark:border-ivory/20 text-ink dark:text-ivory;
+  }
+
+  .audio-track {
+    flex: 1;
+    height: 1px;
+    position: relative;
+    cursor: pointer;
+    @apply bg-ink/10 dark:bg-ivory/10;
+  }
+
+  .audio-progress {
+    height: 100%;
+    width: 0%;
+    @apply bg-ink/40 dark:bg-ivory/40;
+    transition: width 0.1s linear;
+  }
+
+  .audio-duration {
+    font-family: 'Montserrat Variable', sans-serif;
+    font-size: 7px;
+    letter-spacing: 0.15em;
+    flex-shrink: 0;
+    @apply text-ink-faint dark:text-ivory-faint;
+  }
+</style>
