@@ -10,6 +10,7 @@ const essaysCollection = defineCollection({
     date: z.date(),
     chapter: z.string().optional(),
     theme: z.string().optional(),
+    source: z.string().url().optional(),
   }),
 });
 
