@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import '../styles/global.css';
 import '@fontsource-variable/crimson-pro/wght.css';
 import '@fontsource-variable/crimson-pro/wght-italic.css';
 import '@fontsource-variable/montserrat/wght.css';
@@ -12,14 +13,16 @@ import '@fontsource/spectral/600-italic.css';
 import '@fontsource/spectral/700.css';
 import '@fontsource/spectral/700-italic.css';
 
+type SearchEntry = { title: string; slug: string; description: string; theme: string; chapter: string };
+
 interface Props {
 	title: string;
+	searchIndex?: SearchEntry[];
 }
 
-const { title } = Astro.props;
+const { title, searchIndex: passedSearchIndex } = Astro.props;
 
-const essays = await getCollection('essays');
-const searchIndex = essays.map(e => ({
+const searchIndex: SearchEntry[] = passedSearchIndex ?? (await getCollection('essays')).map(e => ({
 	title: e.data.title,
 	slug: e.id,
 	description: e.data.description ?? '',
@@ -64,7 +67,7 @@ const searchIndex = essays.map(e => ({
 	</head>
 	<body class="bg-paper text-ink dark:bg-midnight dark:text-ivory min-h-screen flex flex-col items-center relative overflow-x-hidden transition-colors duration-1000 md:pt-[49px]">
 		<!-- Subtle Grain Overlay -->
-		<div class="fixed inset-0 pointer-events-none opacity-[0.03] dark:opacity-[0.05] z-[100] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div>
+		<div class="fixed inset-0 pointer-events-none opacity-[0.03] dark:opacity-[0.05] z-[100] bg-[url('/noise.svg')]"></div>
 
 		<!-- Theme Toggle Button (mobile, floating) -->
 		<button id="theme-toggle" class="theme-toggle-btn nav-link md:hidden fixed top-8 right-8 z-[110] cursor-pointer p-4 pointer-events-auto" aria-label="Toggle theme">
@@ -295,6 +298,8 @@ const searchIndex = essays.map(e => ({
 </html>
 
 <style is:global>
+	@reference "../styles/global.css";
+
 	:root {
 		--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 	}
