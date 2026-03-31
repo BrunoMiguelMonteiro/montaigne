@@ -57,7 +57,7 @@ const audioSrc = `/audio/${slug}.mp3`;
 
   {hasAudio && (
     <div class="essay-audio" data-audio-container>
-      <button class="audio-play" aria-label="Play" data-play-btn>
+      <button class="audio-play" aria-label="Play audio" aria-pressed="false" data-play-btn>
         <!-- Both icons in DOM; CSS toggles visibility via .is-playing on the container -->
         <svg class="icon-play" width="7" height="7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <polygon points="5 3 19 12 5 21 5 3"/>
@@ -87,10 +87,17 @@ const audioSrc = `/audio/${slug}.mp3`;
   document.querySelectorAll<HTMLButtonElement>('[data-copy-btn]').forEach(btn => {
     btn.addEventListener('click', () => {
       const permalink = btn.dataset.permalink!;
-      navigator.clipboard.writeText(window.location.origin + permalink);
-      const label = btn.querySelector<HTMLElement>('[data-copy-label]')!;
-      label.textContent = 'Copied!';
-      setTimeout(() => { label.textContent = 'Copy link'; }, 2000);
+      navigator.clipboard.writeText(window.location.origin + permalink)
+        .then(() => {
+          const label = btn.querySelector<HTMLElement>('[data-copy-label]')!;
+          label.textContent = 'Copied!';
+          setTimeout(() => { label.textContent = 'Copy link'; }, 2000);
+        })
+        .catch(() => {
+          const label = btn.querySelector<HTMLElement>('[data-copy-label]')!;
+          label.textContent = 'Failed';
+          setTimeout(() => { label.textContent = 'Copy link'; }, 2000);
+        });
     });
   });
 
@@ -115,15 +122,25 @@ const audioSrc = `/audio/${slug}.mp3`;
     audio.addEventListener('ended', () => {
       container.classList.remove('is-playing');
       progress.style.width = '0%';
+      playBtn.setAttribute('aria-pressed', 'false');
+      playBtn.setAttribute('aria-label', 'Play audio');
     });
 
     playBtn.addEventListener('click', () => {
       if (audio.paused) {
-        audio.play();
+        audio.play().catch(() => {
+          container.classList.remove('is-playing');
+          playBtn.setAttribute('aria-pressed', 'false');
+          playBtn.setAttribute('aria-label', 'Play audio');
+        });
         container.classList.add('is-playing');
+        playBtn.setAttribute('aria-pressed', 'true');
+        playBtn.setAttribute('aria-label', 'Pause audio');
       } else {
         audio.pause();
         container.classList.remove('is-playing');
+        playBtn.setAttribute('aria-pressed', 'false');
+        playBtn.setAttribute('aria-label', 'Play audio');
       }
     });
 
