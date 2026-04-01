@@ -41,18 +41,6 @@ const audioSrc = `/audio/${slug}.mp3`;
       Read full essay
     </a>
 
-    {hasAudio && (
-      <button
-        class="nav-link inline-flex items-center gap-[6px] cursor-pointer"
-        data-listen-btn
-      >
-        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-        </svg>
-        Listen
-      </button>
-    )}
   </div>
 
   {hasAudio && (
@@ -154,15 +142,6 @@ const audioSrc = `/audio/${slug}.mp3`;
     });
   });
 
-  // "Listen" button scrolls to player and triggers play
-  document.querySelectorAll<HTMLButtonElement>('[data-listen-btn]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const player = document.querySelector<HTMLElement>('[data-audio-container]');
-      if (!player) return;
-      player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      player.querySelector<HTMLButtonElement>('[data-play-btn]')?.click();
-    });
-  });
 </script>
 
 <style>
